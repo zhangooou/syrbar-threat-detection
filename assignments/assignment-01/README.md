@@ -34,6 +34,16 @@ $work = '.claude/assignment1/reference'
 
 Fit time measures the selected run, not the full parameter search. The MLP fit time includes its per-epoch validation and checkpoint selection. Latency is the median of ten warmed 1,000-flow batches on the same CPU with the same thread limit, after preprocessing. The MLP uses a residual layer and a narrower bottleneck: the skip lets the network preserve its first representation, while the bottleneck limits the feature dimension seen by the output. MLP hyperparameters are selected on seed 7, separate from the three reported runs.
 
-## Status
+## Prepared data
 
-The [initial raw-data audit](../../data/cic-ids2017/audit.json) is available. Prepared data, model checkpoints and per-row predictions will be kept local. Do not treat this protocol as measured results.
+The [initial raw-data audit](../../data/cic-ids2017/audit.json) and [split audit](results/split_audit.json) record what was measured. The preprocessing fit uses only the assigned training captures, before deduplication, so the resulting model vectors can be used to identify copies. In train → validation → test priority, keep the first occurrence of each exact canonical float32 feature vector; labels do not determine which row survives. This alters the original prevalence and can remove legitimate repeated behavior. An exact feature match is not a session ID.
+
+| Split | After deduplication | Benign | Attack |
+| --- | ---: | ---: | ---: |
+| Train | 1,463,445 (66.52%) | 1,265,783 | 197,662 |
+| Validation | 368,130 (16.73%) | 358,978 | 9,152 |
+| Test | 368,428 (16.75%) | 239,012 | 129,416 |
+
+No model-feature hashes overlap across the retained splits. The grouped allocation approximates 70/15/15 before deduplication; the measured proportions are not forced back to target by row shuffling. There are 64 retained model features. The fixed shift cut is `Flow Packets/s > 23,255.81395`; 16,340 test rows meet it, including 236 attacks.
+
+Prepared data, model checkpoints and per-row predictions stay local. No benchmark metrics are claimed until the run completes.
