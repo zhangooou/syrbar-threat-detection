@@ -4,7 +4,7 @@ A Deep Learning in Cybersecurity course project exploring how neural detectors c
 
 ## Project status
 
-The experiment plan and dataset inventory are ready. No datasets have been imported, and no models have been trained or evaluated yet.
+The experiment plan and dataset inventory are ready. The Assignment 1 data audit is being prepared; no models have been trained or evaluated yet.
 
 - [Experiment plan](docs/experiment-plan.md) — baseline comparison, held-out attack types, and how false alarms will be measured.
 - [Dataset inventory](data/README.md) — datasets for each track and checks to run before using them.

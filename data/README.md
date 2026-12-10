@@ -1,6 +1,6 @@
 # Dataset Inventory
 
-No dataset files are included yet. This page records which dataset serves each track and what must be checked before the first import.
+Raw dataset files are not tracked. See [CIC-IDS2017 input notes](cic-ids2017/README.md) for the Assignment 1 source and audit procedure.
 
 | Dataset | Track | Input | Split and data checks |
 | --- | --- | --- | --- |
