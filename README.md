@@ -4,7 +4,7 @@ A Deep Learning in Cybersecurity course project exploring how neural detectors c
 
 ## Project status
 
-The experiment plan and dataset inventory are ready. The Assignment 1 data audit is being prepared; no models have been trained or evaluated yet.
+The initial Assignment 1 audit covers 2,830,743 flows across eight CIC-IDS2017 CSVs. No splits have been finalized, and no models have been trained or evaluated.
 
 - [Experiment plan](docs/experiment-plan.md) — baseline comparison, held-out attack types, and how false alarms will be measured.
 - [Dataset inventory](data/README.md) — datasets for each track and checks to run before using them.

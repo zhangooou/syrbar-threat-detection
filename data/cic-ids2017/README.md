@@ -8,6 +8,14 @@
 
 Citation: Iman Sharafaldin, Arash Habibi Lashkari, and Ali A. Ghorbani, “Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization,” ICISSP, 2018.
 
+## Initial audit results
+
+See [audit.json](audit.json) for the per-capture breakdown, class counts, and SHA-256 checksums. All eight CSVs matched the pinned mirror's checksums.
+
+- **2,830,743 rows:** 2,273,097 `BENIGN` and 557,646 labeled attacks.
+- **Data quality:** 1,358 missing feature values, 4,376 positive infinities, zero negative infinities, and eight constant features. `Fwd Header Length` appears twice in the header. The replacement character (`�`) in the web-attack labels is present in the source CSV.
+- **Split concerns:** 308,381 exact full-row repeats and 194,563 rows with matching model features in an earlier capture. These counts overlap and should not be added. Monday contains only benign flows; using capture days as splits requires checking class coverage.
+
 ## Reproduce the initial audit
 
 Put the eight offline flow CSVs in `data/cic-ids2017/raw/`. From the repository root, run (Python 3.10+, standard library only):
@@ -16,6 +24,6 @@ Put the eight offline flow CSVs in `data/cic-ids2017/raw/`. From the repository 
 python -I scripts/audit_cic_ids2017.py data/cic-ids2017/raw --output data/cic-ids2017/audit.json
 ```
 
-The audit reports the schema, class counts by CSV, missing and infinite feature values, and globally constant features among finite values. Full-row duplicates count extra occurrences after the first across all files. Cross-capture matches count rows whose exact stripped feature values occur in a different, earlier CSV (alphabetical processing order), after removing the label and recognized identifiers. These matches are leakage candidates, not proof of the same session. The audit does not modify, clean, split, or rebalance the original files.
+The audit reports the schema, class counts by CSV, missing and infinite feature values, and globally constant features among finite values. Full-row duplicates count extra occurrences after the first across all files. Cross-capture matches count rows whose exact stripped feature values occur in a different, earlier CSV (alphabetical processing order), after removing the label and recognized identifiers. These matches are leakage candidates, not proof of the same session. The audit does not modify, clean, split, or rebalance the original files. It preserves column order and duplicate header names in the schema, so use column positions to distinguish repeated names.
 
 Before selecting a split, confirm which CSV release the instructor expects and inspect which attack types occur in each capture. Keep original multiclass labels for the split audit and error analysis, even if the first models use a binary label. Capture names can serve as grouping metadata but must not be fed to the models. If the release does not include timestamps or session IDs, do not treat file row order as verified session metadata. Reassess constant and near-constant features using training data only once the split is defined.
