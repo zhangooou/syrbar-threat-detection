@@ -1,0 +1,718 @@
+{
+  "population": "Benign assigned training rows before deduplication, with the train-fitted median and standardization.",
+  "statistic": "Fraction of variation explained by differences between capture means (one-way eta-squared).",
+  "interpretation": "Screen for capture proxies; mean separation is not proof of leakage, and low separation does not exclude nonlinear leakage. No feature was dropped or selected based on this screen.",
+  "capture_rows": {
+    "Monday-WorkingHours.pcap_ISCX.csv": 529918,
+    "Wednesday-workingHours.pcap_ISCX.csv": 440031,
+    "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 168186,
+    "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": 288566,
+    "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 127537
+  },
+  "features": [
+    {
+      "feature": "PSH Flag Count",
+      "capture_variance_fraction": 0.021234641419372473,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.13572234795460733,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.16161159959365548,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.17870280644382028,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": 0.20546700102890286,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.15780348543947614
+      }
+    },
+    {
+      "feature": "Init_Win_bytes_forward",
+      "capture_variance_fraction": 0.009718339731312916,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.1223292508897275,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.07119192142312152,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.09039104940270863,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.1164882979987372,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.08935374464522537
+      }
+    },
+    {
+      "feature": "Fwd Packet Length Mean",
+      "capture_variance_fraction": 0.0050344803363097995,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.016102616620858747,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.15598033049794333,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.0008864094966439065,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.05842208944420841,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.03425391002237604
+      }
+    },
+    {
+      "feature": "Avg Fwd Segment Size",
+      "capture_variance_fraction": 0.0050344803363097995,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.016102616620858747,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.15598033049794333,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.0008864094966439065,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.05842208944420841,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.03425391002237604
+      }
+    },
+    {
+      "feature": "Min Packet Length",
+      "capture_variance_fraction": 0.004917693796115012,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.14676366976163416,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.21427775097010285,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.25547625011218317,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": 0.02744945027111577,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.2204403877715217
+      }
+    },
+    {
+      "feature": "Bwd Packet Length Min",
+      "capture_variance_fraction": 0.004453358385938161,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.14860488002999994,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.19779660914942787,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.21256583086292177,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": 0.007638027880418897,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.21347329454868108
+      }
+    },
+    {
+      "feature": "Fwd Packet Length Std",
+      "capture_variance_fraction": 0.004206361640747821,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.0047678177541286525,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.09986481023382701,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.06105318466295261,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.10031815374036575,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.017706392124788754
+      }
+    },
+    {
+      "feature": "Flow Packets/s",
+      "capture_variance_fraction": 0.00414217273382475,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.056611406991216105,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.07647857172616987,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.0970179602180349,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": 0.07624273075725375,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.07255239714102947
+      }
+    },
+    {
+      "feature": "Fwd Packets/s",
+      "capture_variance_fraction": 0.0038088041458863506,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.050663180302444544,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.07082214323611742,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.09315137864703288,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": 0.07349125060104249,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.07420602115693199
+      }
+    },
+    {
+      "feature": "Average Packet Size",
+      "capture_variance_fraction": 0.0037364716112716677,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.18906603230436708,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.14474383148434902,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.19340943174662903,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.2573548464784431,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.1838322275852975
+      }
+    },
+    {
+      "feature": "ACK Flag Count",
+      "capture_variance_fraction": 0.0036310920283573636,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.0033835054668762557,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.04211695428363034,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.06457532034740891,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.16486940333197564,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.05786266225593204
+      }
+    },
+    {
+      "feature": "Packet Length Std",
+      "capture_variance_fraction": 0.0035531870412239207,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.22603003221143353,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.19418492452287334,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.23802103684003914,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.2776337222103249,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.2285008282866781
+      }
+    },
+    {
+      "feature": "Packet Length Variance",
+      "capture_variance_fraction": 0.0034541490964037145,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.2489634008795525,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.21799381944191754,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.24946314770839462,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.2577252098917024,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.24561555618528166
+      }
+    },
+    {
+      "feature": "Fwd Packet Length Max",
+      "capture_variance_fraction": 0.0034498251555011737,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.020727138160223466,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.10711717334427946,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.02262634019302541,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.08016416281905195,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.00017487069419301954
+      }
+    },
+    {
+      "feature": "Init_Win_bytes_backward",
+      "capture_variance_fraction": 0.0033396448093419464,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.13134194307298358,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.027669648468042315,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.021043351008529262,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.04319826086343503,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.05009250223623283
+      }
+    },
+    {
+      "feature": "Packet Length Mean",
+      "capture_variance_fraction": 0.0029863025631136075,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.18989715401312038,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.1506643660345036,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.19645279653816966,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.25339301410517273,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.1867800616611444
+      }
+    },
+    {
+      "feature": "Max Packet Length",
+      "capture_variance_fraction": 0.0028768512411764435,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.2216180490953642,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.18817713089597177,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.22475094649648308,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.26831953271316544,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.2182101949115434
+      }
+    },
+    {
+      "feature": "Fwd IAT Std",
+      "capture_variance_fraction": 0.0026096087690188224,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.2548287740248889,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.21689482587779854,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.24523705461481998,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.2733421232857707,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.24594936993167302
+      }
+    },
+    {
+      "feature": "Fwd Packet Length Min",
+      "capture_variance_fraction": 0.002591741795543207,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.08728528510671388,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.1300090082871273,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.15419602029418325,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": 0.01059089085568458,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.13028129389417484
+      }
+    },
+    {
+      "feature": "Bwd IAT Std",
+      "capture_variance_fraction": 0.002435032865020601,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.12537046057415643,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.06999728661404764,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.11688037195393837,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.1465525146370442,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.11408096923140437
+      }
+    },
+    {
+      "feature": "Fwd PSH Flags",
+      "capture_variance_fraction": 0.0023119849967448377,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.09647359772294888,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.07742153983059642,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.0008687038445908113,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.03957543757257294,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.013925667473366281
+      }
+    },
+    {
+      "feature": "SYN Flag Count",
+      "capture_variance_fraction": 0.0023119849967448377,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.09647359772294888,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.07742153983059642,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.0008687038445908113,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.03957543757257294,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.013925667473366281
+      }
+    },
+    {
+      "feature": "Bwd Packet Length Mean",
+      "capture_variance_fraction": 0.0019788551503612563,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.213341633626003,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.2114771731396481,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.21909315560358542,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.270453055144587,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.21662302904423567
+      }
+    },
+    {
+      "feature": "Avg Bwd Segment Size",
+      "capture_variance_fraction": 0.0019788551503608443,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.213341633626009,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.21147717313962552,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.21909315560356982,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.2704530551445788,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.21662302904421335
+      }
+    },
+    {
+      "feature": "Flow IAT Max",
+      "capture_variance_fraction": 0.0018634550260465538,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.22543914432046136,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.20792126656621934,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.2245042160583609,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.2736806229117391,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.23798117632181562
+      }
+    },
+    {
+      "feature": "Fwd IAT Max",
+      "capture_variance_fraction": 0.0018034596363773175,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.22695152909153246,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.20878056791392505,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.22493995454871887,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.273513823783492,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.23790441140098803
+      }
+    },
+    {
+      "feature": "Flow Duration",
+      "capture_variance_fraction": 0.0017537037033899766,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.15582200421679557,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.10696995722833777,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.09422763744767082,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.1965812998140345,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.11028623068846997
+      }
+    },
+    {
+      "feature": "Fwd IAT Total",
+      "capture_variance_fraction": 0.0017460183570373472,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.1574129384309585,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.10832441486753253,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.09533979026784141,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.19706072394960736,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.11143686402881219
+      }
+    },
+    {
+      "feature": "Flow IAT Mean",
+      "capture_variance_fraction": 0.0017032733228872009,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.06751576793583038,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.11329994569864021,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.09401964120281243,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.16592304427340598,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.13720473054625448
+      }
+    },
+    {
+      "feature": "Bwd IAT Total",
+      "capture_variance_fraction": 0.001700683349952629,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.03775763719309807,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.026505606426006363,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.03839841477632276,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.06911223284523604,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.027878774441569
+      }
+    },
+    {
+      "feature": "URG Flag Count",
+      "capture_variance_fraction": 0.0016742602344671587,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.1275434260785987,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.06317763192689808,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.10567621246662957,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": 0.0033124618184821545,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.05677798356880652
+      }
+    },
+    {
+      "feature": "Idle Mean",
+      "capture_variance_fraction": 0.0016501462291025185,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.23657001801030506,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.209219715808437,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.22607766000117935,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.2693638916332933,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.23514115098422045
+      }
+    },
+    {
+      "feature": "Bwd Packet Length Std",
+      "capture_variance_fraction": 0.0016448877898760457,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.23129042026073138,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.23335480937889092,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.2417562138960859,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.272231352637747,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.24165407719783993
+      }
+    },
+    {
+      "feature": "Idle Min",
+      "capture_variance_fraction": 0.0016347987486940378,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.23630131245956418,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.20773908638996547,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.22419813939066244,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.2667242992104782,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.23332572496885604
+      }
+    },
+    {
+      "feature": "Bwd Packet Length Max",
+      "capture_variance_fraction": 0.0016249531799777685,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.22348005088766554,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.2200082924066087,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.22368556796166603,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.26847327303357865,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.22349672950326077
+      }
+    },
+    {
+      "feature": "Idle Max",
+      "capture_variance_fraction": 0.0016076731084162064,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.2357794557571278,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.2102423705608097,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.22773114961101545,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.27065237794654345,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.23654312894306376
+      }
+    },
+    {
+      "feature": "Bwd IAT Max",
+      "capture_variance_fraction": 0.0015123959479632066,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.09370040544838251,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.05551873802752803,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.08200843230053974,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.13746109417987096,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.09076604514946365
+      }
+    },
+    {
+      "feature": "Flow IAT Min",
+      "capture_variance_fraction": 0.0015052848751559227,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.03508796595435397,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.03590755352720144,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.011768923268473308,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.03399721611044378,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.04936696821366906
+      }
+    },
+    {
+      "feature": "Flow IAT Std",
+      "capture_variance_fraction": 0.0013527359723822755,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.19487394386087553,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.17924300890472744,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.18944085717822487,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.24940211524504724,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.2058711334022961
+      }
+    },
+    {
+      "feature": "Fwd IAT Mean",
+      "capture_variance_fraction": 0.0011191295185590258,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.07276880934537171,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.1021780608498326,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.083827466777494,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.16005294836299508,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.12019068683036893
+      }
+    },
+    {
+      "feature": "Bwd Packets/s",
+      "capture_variance_fraction": 0.0010909495193773663,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.04931860054073316,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.049848077930906856,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.0407733274608912,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": 0.029533310069713607,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.009312540551316638
+      }
+    },
+    {
+      "feature": "Fwd IAT Min",
+      "capture_variance_fraction": 0.0010636071026117048,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.04986494682086147,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.007745866339417647,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.02493373473091448,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.03722185264013151,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.0141328426000757
+      }
+    },
+    {
+      "feature": "Down/Up Ratio",
+      "capture_variance_fraction": 0.0007336429680294723,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.010366402907723365,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.03898831976583863,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.06331373049252899,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": 0.0008434679774814459,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.04972318714700509
+      }
+    },
+    {
+      "feature": "FIN Flag Count",
+      "capture_variance_fraction": 0.0006774932558340668,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.10697209209619288,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.12483660201358072,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.16459181193839856,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.13436936024711701,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.12345708206576228
+      }
+    },
+    {
+      "feature": "Bwd IAT Mean",
+      "capture_variance_fraction": 0.0006332070270505587,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.007303719362268948,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.006170376030022196,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.002569775621339764,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.0710627574126467,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.021121405042035097
+      }
+    },
+    {
+      "feature": "Bwd IAT Min",
+      "capture_variance_fraction": 0.00041659750616845307,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.035342973502938274,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.011413200462236171,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.036308524955577855,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.023463537580025985,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.010300296833528963
+      }
+    },
+    {
+      "feature": "Idle Std",
+      "capture_variance_fraction": 0.00027260556588072827,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.018749688918761692,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.0342797678951625,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": -0.04165058084047796,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.045876893753063405,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.040130240045573265
+      }
+    },
+    {
+      "feature": "Active Max",
+      "capture_variance_fraction": 0.0002057922054884124,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.003951454920551502,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.02638441248284265,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.025362413975717032,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.009618276408021318,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.03338350140650876
+      }
+    },
+    {
+      "feature": "Flow Bytes/s",
+      "capture_variance_fraction": 0.00015342702790076694,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.0007443229520868607,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.030597569302512756,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.00792394518084573,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.00013383418787661614,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.02336473639122823
+      }
+    },
+    {
+      "feature": "Active Std",
+      "capture_variance_fraction": 8.997151748233192e-05,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.0033171302457531662,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.02140398309320715,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.01354473530237567,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.0013318802547437763,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.023849647981184566
+      }
+    },
+    {
+      "feature": "Active Mean",
+      "capture_variance_fraction": 7.803627256787102e-05,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.004694710790538263,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.0044738831032679295,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.006589637128533717,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.017120348211301296,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.008545048736312089
+      }
+    },
+    {
+      "feature": "Active Min",
+      "capture_variance_fraction": 5.8508147295324724e-05,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.006272042376287726,
+        "Wednesday-workingHours.pcap_ISCX.csv": -0.0023488494526349366,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.006955811510559148,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.017744306626103167,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.0030008218060534305
+      }
+    },
+    {
+      "feature": "Subflow Fwd Bytes",
+      "capture_variance_fraction": 4.020149044544185e-05,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.0025107055424809016,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.01720838221278596,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.0032322921715683033,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": 0.0013438731455769552,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.001672327974952324
+      }
+    },
+    {
+      "feature": "Total Length of Fwd Packets",
+      "capture_variance_fraction": 4.0052269596225805e-05,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.002505596899335981,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.017181135102466348,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.0032260966340617757,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": 0.0013495715188962803,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.0016684821432486365
+      }
+    },
+    {
+      "feature": "min_seg_size_forward",
+      "capture_variance_fraction": 2.859682949219403e-05,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.009279144404659627,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.00341623335816237,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.003414370662244405,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": 0.0034150199407489445,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.0034139125245739046
+      }
+    },
+    {
+      "feature": "Bwd Header Length",
+      "capture_variance_fraction": 1.8865948353064237e-05,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.0074136662917733374,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.0030301454623135327,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.0033091793272740358,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": 0.002550116785672507,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.0025875483210508177
+      }
+    },
+    {
+      "feature": "Total Backward Packets",
+      "capture_variance_fraction": 1.1768205872220897e-05,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.0019279479318543267,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.0042227107193039915,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.008932210013575527,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.0037405398550531908,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.003177324052475371
+      }
+    },
+    {
+      "feature": "Subflow Bwd Packets",
+      "capture_variance_fraction": 1.1768205872220897e-05,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.0019279479318543267,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.0042227107193039915,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.008932210013575527,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.0037405398550531908,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.003177324052475371
+      }
+    },
+    {
+      "feature": "Total Fwd Packets",
+      "capture_variance_fraction": 1.1685594811206263e-05,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.0020790452935287207,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.004188807898199149,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.00871297811022803,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.0038273998409119317,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.0032642348970309846
+      }
+    },
+    {
+      "feature": "Subflow Fwd Packets",
+      "capture_variance_fraction": 1.1685594811206263e-05,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.0020790452935287207,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.004188807898199149,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.00871297811022803,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.0038273998409119317,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.0032642348970309846
+      }
+    },
+    {
+      "feature": "act_data_pkt_fwd",
+      "capture_variance_fraction": 1.1591861190499734e-05,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.0021361857478127337,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.004229838226721799,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.00882143091820164,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.0037749429483010634,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.002985347592312384
+      }
+    },
+    {
+      "feature": "Total Length of Bwd Packets",
+      "capture_variance_fraction": 1.0775599109229862e-05,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.0013982814838556148,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.0034380519335654425,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.007966498557389545,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.003993510621965331,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.004037934333267454
+      }
+    },
+    {
+      "feature": "Subflow Bwd Bytes",
+      "capture_variance_fraction": 1.077487349901906e-05,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": 0.001398607634327421,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.003437311938493467,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.007966712683504292,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": -0.003993411601442499,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": -0.004037758376378584
+      }
+    },
+    {
+      "feature": "Fwd Header Length",
+      "capture_variance_fraction": 9.149059337904073e-06,
+      "capture_standardized_means": {
+        "Monday-WorkingHours.pcap_ISCX.csv": -0.005232965271612728,
+        "Wednesday-workingHours.pcap_ISCX.csv": 0.0019673172668055066,
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 0.002002152282374462,
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": 0.0019024821647518218,
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 0.001905303392037246
+      }
+    }
+  ]
+}

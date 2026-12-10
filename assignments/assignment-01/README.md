@@ -26,6 +26,7 @@ python -m venv .venv
 $python = '.\.venv\Scripts\python.exe'
 $work = '.claude/assignment1/reference'
 & $python -I assignments/assignment-01/prepare.py --raw data/cic-ids2017/raw --audit data/cic-ids2017/audit.json --output "$work/prepared"
+& $python -I assignments/assignment-01/profile_capture_proxies.py --raw data/cic-ids2017/raw --split-audit "$work/prepared/split_audit.json" --output "$work/prepared/capture_proxy_audit.json"
 & $python -I assignments/assignment-01/train.py --prepared "$work/prepared/prepared.npz" --output "$work/runs" --threads 4
 & $python -I assignments/assignment-01/evaluate.py --prepared "$work/prepared/prepared.npz" --runs "$work/runs" --output "$work/results"
 & $python -I assignments/assignment-01/plot_learning.py --runs "$work/runs/runs.json" --output "$work/results"
@@ -45,5 +46,7 @@ The [initial raw-data audit](../../data/cic-ids2017/audit.json) and [split audit
 | Test | 368,428 (16.75%) | 239,012 | 129,416 |
 
 No model-feature hashes overlap across the retained splits. The grouped allocation approximates 70/15/15 before deduplication; the measured proportions are not forced back to target by row shuffling. There are 64 retained model features. The fixed shift cut is `Flow Packets/s > 23,255.81395`; 16,340 test rows meet it, including 236 attacks.
+
+A [capture proxy screen](results/capture_proxy_audit.json) compares the retained features across benign training captures, so a changing attack mix does not drive the screen. `PSH Flag Count` had the largest fraction of variance explained by differences in capture means (2.12%). All others were below 1%. This is a limited mean-based check, not proof that the model cannot learn nonlinear capture proxies. No features or splits were changed in response to this screen.
 
 Prepared data, model checkpoints and per-row predictions stay local. No benchmark metrics are claimed until the run completes.
