@@ -192,6 +192,7 @@ def fit_classical(model, train_x, train_y, val_x, val_y, config):
         "seed": SEEDS[0], "config": config, "fit_seconds": fit_seconds,
         "validation_ap": float(average_precision_score(val_y, scores)),
         "warnings": [str(item.message) for item in observed],
+        "converged": not any(issubclass(item.category, ConvergenceWarning) for item in observed),
     }
 
 
@@ -269,7 +270,7 @@ def run(prepared: Path, output: Path, threads: int) -> None:
             best = None
             tuning[name] = []
             for params in grid:
-                fixed = (dict(class_weight="balanced", max_iter=300, solver="lbfgs", random_state=SEEDS[0])
+                fixed = (dict(class_weight="balanced", max_iter=100, solver="newton-cholesky", random_state=SEEDS[0])
                          if kind is LogisticRegression else
                          dict(class_weight="balanced", max_iter=100, learning_rate=0.1,
                               early_stopping=False, random_state=SEEDS[0]))
@@ -278,9 +279,11 @@ def run(prepared: Path, output: Path, threads: int) -> None:
                 result = candidate[2]
                 tuning[name].append(result)
                 write_json(output / "tuning.json", tuning)
-                print(f"{name} trial {params}: validation AP={result['validation_ap']:.5f}", flush=True)
-                if best is None or result["validation_ap"] > best[2]["validation_ap"]:
+                print(f"{name} trial {params}: validation AP={result['validation_ap']:.5f}, converged={result['converged']}", flush=True)
+                if result["converged"] and (best is None or result["validation_ap"] > best[2]["validation_ap"]):
                     best = candidate
+            if best is None:
+                raise RuntimeError(f"No converged tuning candidate for {name}; see tuning.json")
             finish(name, *best)
 
         tuning["mlp"] = []
