@@ -1,0 +1,349 @@
+{
+  "primary_metric": "pr_auc",
+  "pr_auc_definition": "average precision of positive-class probabilities",
+  "decision_rule": "predict attack (1) for score >= validation-locked threshold",
+  "confusion_matrix_order": [
+    0,
+    1
+  ],
+  "score_order": "prepared test order; bare .npy files have positional alignment only. test_order_verified means the optional manifest test_order_sha256 matched.",
+  "unavailable_metrics": "AP and macro F1 require both classes; recall and FPR require positive and negative support respectively. With no predicted positives, precision is zero if positives exist and otherwise null. Weighted F1 requires a nonempty slice. SD is sample SD over available values (null for fewer than two).",
+  "runs": [
+    {
+      "model": "logistic_regression",
+      "seed": 42,
+      "score_file": "logistic_regression_42_test_scores.npy",
+      "threshold": 0.7235090136528016,
+      "fit_seconds": 5.2976921000517905,
+      "inference_ms_per_1000": 0.14080002438277006,
+      "parameters": null,
+      "test_order_verified": true,
+      "support": 368428,
+      "negative_support": 239012,
+      "positive_support": 129416,
+      "positive_prevalence": 0.3512653761386214,
+      "pr_auc": 0.9632545183035126,
+      "precision": 0.9570209665287702,
+      "recall": 0.6292189528342709,
+      "macro_f1": 0.8301924387230719,
+      "weighted_f1": 0.8512958572595417,
+      "fpr": 0.015300487004836577,
+      "tn": 235355,
+      "fp": 3657,
+      "fn": 47985,
+      "tp": 81431,
+      "confusion_matrix": [
+        [
+          235355,
+          3657
+        ],
+        [
+          47985,
+          81431
+        ]
+      ]
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "seed": 42,
+      "score_file": "hist_gradient_boosting_42_test_scores.npy",
+      "threshold": 0.22420250414132903,
+      "fit_seconds": 23.18616410001414,
+      "inference_ms_per_1000": 4.616500023985282,
+      "parameters": null,
+      "test_order_verified": true,
+      "support": 368428,
+      "negative_support": 239012,
+      "positive_support": 129416,
+      "positive_prevalence": 0.3512653761386214,
+      "pr_auc": 0.9687207684470613,
+      "precision": 0.9863429989708821,
+      "recall": 0.6294971255486184,
+      "macro_f1": 0.8375045604489222,
+      "weighted_f1": 0.8580263190975995,
+      "fpr": 0.004719428313222767,
+      "tn": 237884,
+      "fp": 1128,
+      "fn": 47949,
+      "tp": 81467,
+      "confusion_matrix": [
+        [
+          237884,
+          1128
+        ],
+        [
+          47949,
+          81467
+        ]
+      ]
+    },
+    {
+      "model": "mlp",
+      "seed": 42,
+      "score_file": "mlp_42_test_scores.npy",
+      "threshold": 0.8128249049186708,
+      "fit_seconds": 43.85384169995086,
+      "inference_ms_per_1000": 0.8589000208303332,
+      "parameters": 10753,
+      "test_order_verified": true,
+      "support": 368428,
+      "negative_support": 239012,
+      "positive_support": 129416,
+      "positive_prevalence": 0.3512653761386214,
+      "pr_auc": 0.8549747235932768,
+      "precision": 0.9895218939414531,
+      "recall": 0.5626120417877233,
+      "macro_f1": 0.8049412745323661,
+      "weighted_f1": 0.8309949559626381,
+      "fpr": 0.0032257794587719447,
+      "tn": 238241,
+      "fp": 771,
+      "fn": 56605,
+      "tp": 72811,
+      "confusion_matrix": [
+        [
+          238241,
+          771
+        ],
+        [
+          56605,
+          72811
+        ]
+      ]
+    },
+    {
+      "model": "mlp",
+      "seed": 1024,
+      "score_file": "mlp_1024_test_scores.npy",
+      "threshold": 0.6968451738357545,
+      "fit_seconds": 78.26235640002415,
+      "inference_ms_per_1000": 1.5454000094905496,
+      "parameters": 10753,
+      "test_order_verified": true,
+      "support": 368428,
+      "negative_support": 239012,
+      "positive_support": 129416,
+      "positive_prevalence": 0.3512653761386214,
+      "pr_auc": 0.901938612447163,
+      "precision": 0.9891766995013985,
+      "recall": 0.6285157940285591,
+      "macro_f1": 0.8377053493624533,
+      "weighted_f1": 0.8582495785933603,
+      "fpr": 0.003723662410255552,
+      "tn": 238122,
+      "fp": 890,
+      "fn": 48076,
+      "tp": 81340,
+      "confusion_matrix": [
+        [
+          238122,
+          890
+        ],
+        [
+          48076,
+          81340
+        ]
+      ]
+    },
+    {
+      "model": "mlp",
+      "seed": 2026,
+      "score_file": "mlp_2026_test_scores.npy",
+      "threshold": 0.6514748930931092,
+      "fit_seconds": 35.03004540002439,
+      "inference_ms_per_1000": 0.7794499979354441,
+      "parameters": 10753,
+      "test_order_verified": true,
+      "support": 368428,
+      "negative_support": 239012,
+      "positive_support": 129416,
+      "positive_prevalence": 0.3512653761386214,
+      "pr_auc": 0.9920408005920358,
+      "precision": 0.9923401910360029,
+      "recall": 0.8348735859553688,
+      "macro_f1": 0.9311427517218637,
+      "weighted_f1": 0.9383774964875978,
+      "fpr": 0.0034893645507338544,
+      "tn": 238178,
+      "fp": 834,
+      "fn": 21370,
+      "tp": 108046,
+      "confusion_matrix": [
+        [
+          238178,
+          834
+        ],
+        [
+          21370,
+          108046
+        ]
+      ]
+    }
+  ],
+  "models": {
+    "logistic_regression": {
+      "n_runs": 1,
+      "seeds": [
+        42
+      ],
+      "mean": {
+        "threshold": 0.7235090136528016,
+        "fit_seconds": 5.2976921000517905,
+        "inference_ms_per_1000": 0.14080002438277006,
+        "parameters": null,
+        "pr_auc": 0.9632545183035126,
+        "precision": 0.9570209665287702,
+        "recall": 0.6292189528342709,
+        "macro_f1": 0.8301924387230719,
+        "weighted_f1": 0.8512958572595417,
+        "fpr": 0.015300487004836577,
+        "tn": 235355,
+        "fp": 3657,
+        "fn": 47985,
+        "tp": 81431
+      },
+      "sd": {
+        "threshold": null,
+        "fit_seconds": null,
+        "inference_ms_per_1000": null,
+        "parameters": null,
+        "pr_auc": null,
+        "precision": null,
+        "recall": null,
+        "macro_f1": null,
+        "weighted_f1": null,
+        "fpr": null,
+        "tn": null,
+        "fp": null,
+        "fn": null,
+        "tp": null
+      },
+      "n_available": {
+        "threshold": 1,
+        "fit_seconds": 1,
+        "inference_ms_per_1000": 1,
+        "parameters": 0,
+        "pr_auc": 1,
+        "precision": 1,
+        "recall": 1,
+        "macro_f1": 1,
+        "weighted_f1": 1,
+        "fpr": 1,
+        "tn": 1,
+        "fp": 1,
+        "fn": 1,
+        "tp": 1
+      }
+    },
+    "hist_gradient_boosting": {
+      "n_runs": 1,
+      "seeds": [
+        42
+      ],
+      "mean": {
+        "threshold": 0.22420250414132903,
+        "fit_seconds": 23.18616410001414,
+        "inference_ms_per_1000": 4.616500023985282,
+        "parameters": null,
+        "pr_auc": 0.9687207684470613,
+        "precision": 0.9863429989708821,
+        "recall": 0.6294971255486184,
+        "macro_f1": 0.8375045604489222,
+        "weighted_f1": 0.8580263190975995,
+        "fpr": 0.004719428313222767,
+        "tn": 237884,
+        "fp": 1128,
+        "fn": 47949,
+        "tp": 81467
+      },
+      "sd": {
+        "threshold": null,
+        "fit_seconds": null,
+        "inference_ms_per_1000": null,
+        "parameters": null,
+        "pr_auc": null,
+        "precision": null,
+        "recall": null,
+        "macro_f1": null,
+        "weighted_f1": null,
+        "fpr": null,
+        "tn": null,
+        "fp": null,
+        "fn": null,
+        "tp": null
+      },
+      "n_available": {
+        "threshold": 1,
+        "fit_seconds": 1,
+        "inference_ms_per_1000": 1,
+        "parameters": 0,
+        "pr_auc": 1,
+        "precision": 1,
+        "recall": 1,
+        "macro_f1": 1,
+        "weighted_f1": 1,
+        "fpr": 1,
+        "tn": 1,
+        "fp": 1,
+        "fn": 1,
+        "tp": 1
+      }
+    },
+    "mlp": {
+      "n_runs": 3,
+      "seeds": [
+        42,
+        1024,
+        2026
+      ],
+      "mean": {
+        "threshold": 0.7203816572825115,
+        "fit_seconds": 52.38208116666647,
+        "inference_ms_per_1000": 1.0612500094187756,
+        "parameters": 10753,
+        "pr_auc": 0.9163180455441585,
+        "precision": 0.9903462614929515,
+        "recall": 0.675333807257217,
+        "macro_f1": 0.8579297918722277,
+        "weighted_f1": 0.8758740103478654,
+        "fpr": 0.0034796021399204503,
+        "tn": 238180.33333333334,
+        "fp": 831.6666666666666,
+        "fn": 42017,
+        "tp": 87399
+      },
+      "sd": {
+        "threshold": 0.0832101623529651,
+        "fit_seconds": 22.84308056942866,
+        "inference_ms_per_1000": 0.42116385583478505,
+        "parameters": 0.0,
+        "pr_auc": 0.06965524702490591,
+        "precision": 0.0017353979564788684,
+        "recall": 0.14204059940786926,
+        "macro_f1": 0.06548644338583517,
+        "weighted_f1": 0.05581861650382033,
+        "fpr": 0.00024908499923354335,
+        "tn": 59.53430383680768,
+        "fp": 59.53430383680768,
+        "fn": 18382.326212968805,
+        "tp": 18382.326212968805
+      },
+      "n_available": {
+        "threshold": 3,
+        "fit_seconds": 3,
+        "inference_ms_per_1000": 3,
+        "parameters": 3,
+        "pr_auc": 3,
+        "precision": 3,
+        "recall": 3,
+        "macro_f1": 3,
+        "weighted_f1": 3,
+        "fpr": 3,
+        "tn": 3,
+        "fp": 3,
+        "fn": 3,
+        "tp": 3
+      }
+    }
+  }
+}

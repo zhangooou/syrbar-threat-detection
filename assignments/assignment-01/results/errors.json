@@ -1,0 +1,209 @@
+{
+  "representative_mlp_seed": 42,
+  "tree_seed": 42,
+  "observed_case_counts": {
+    "false_positive": 771,
+    "false_negative": 56605,
+    "mlp_tree_disagreement": 10311
+  },
+  "cases": [
+    {
+      "category": "false_positive",
+      "categories": [
+        "false_positive",
+        "mlp_tree_disagreement"
+      ],
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+      "row": 372,
+      "test_index": 156212,
+      "label": "BENIGN",
+      "y_true": 0,
+      "high_rate": false,
+      "mlp": {
+        "seed": 42,
+        "score": 0.9987082481384277,
+        "threshold": 0.8128249049186708,
+        "prediction": 1
+      },
+      "hist_gradient_boosting": {
+        "seed": 42,
+        "score": 0.003568987246624304,
+        "threshold": 0.22420250414132903,
+        "prediction": 0
+      },
+      "local_reference": {
+        "scope": "same_test_capture",
+        "support": 212543
+      },
+      "feature_evidence": [
+        {
+          "feature": "FIN Flag Count",
+          "value": 4.598188877105713,
+          "reference_mean": -0.2106570503505726,
+          "reference_sd": 0.18109582819986325,
+          "z_score": 26.554150778940567
+        },
+        {
+          "feature": "act_data_pkt_fwd",
+          "value": 0.026169920340180397,
+          "reference_mean": -0.003585641553389627,
+          "reference_sd": 0.018292048737021876,
+          "z_score": 1.6266937794314296
+        },
+        {
+          "feature": "Bwd Header Length",
+          "value": 0.004935722332447767,
+          "reference_mean": 0.0024048153219132047,
+          "reference_sd": 0.0016337649221386042,
+          "z_score": 1.5491255664992465
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "value": 0.01978500559926033,
+          "reference_mean": -0.00391833782363924,
+          "reference_sd": 0.018555810539429143,
+          "z_score": 1.2774081397593742
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "value": 0.019785838201642036,
+          "reference_mean": -0.003918158642186412,
+          "reference_sd": 0.018556323369159057,
+          "z_score": 1.277408049658421
+        }
+      ]
+    },
+    {
+      "category": "mlp_tree_disagreement",
+      "categories": [
+        "mlp_tree_disagreement"
+      ],
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+      "row": 201055,
+      "test_index": 348684,
+      "label": "BENIGN",
+      "y_true": 0,
+      "high_rate": false,
+      "mlp": {
+        "seed": 42,
+        "score": 0.0252238642424345,
+        "threshold": 0.8128249049186708,
+        "prediction": 0
+      },
+      "hist_gradient_boosting": {
+        "seed": 42,
+        "score": 0.9793648771875991,
+        "threshold": 0.22420250414132903,
+        "prediction": 1
+      },
+      "local_reference": {
+        "scope": "same_test_capture",
+        "support": 212543
+      },
+      "feature_evidence": [
+        {
+          "feature": "Active Min",
+          "value": 13.215826988220215,
+          "reference_mean": 0.2685067246346092,
+          "reference_sd": 1.5308021296602332,
+          "z_score": 8.45786663914513
+        },
+        {
+          "feature": "Active Mean",
+          "value": 11.408815383911133,
+          "reference_mean": 0.20543994996885448,
+          "reference_sd": 1.3491036384007355,
+          "z_score": 8.304310443653586
+        },
+        {
+          "feature": "Active Max",
+          "value": 6.880527973175049,
+          "reference_mean": 0.07966053766268186,
+          "reference_sd": 0.9273295634418235,
+          "z_score": 7.333819284560125
+        },
+        {
+          "feature": "min_seg_size_forward",
+          "value": 0.003464929759502411,
+          "reference_mean": 0.003399641688174229,
+          "reference_sd": 1.3646386536578256e-05,
+          "z_score": 4.784275394309061
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "value": 1.4992761611938477,
+          "reference_mean": -0.19741278191525016,
+          "reference_sd": 0.5480496477256145,
+          "z_score": 3.0958672269023317
+        }
+      ]
+    },
+    {
+      "category": "false_negative",
+      "categories": [
+        "false_negative"
+      ],
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+      "row": 168829,
+      "test_index": 318179,
+      "label": "DDoS",
+      "y_true": 1,
+      "high_rate": true,
+      "mlp": {
+        "seed": 42,
+        "score": 0.0005134345265105367,
+        "threshold": 0.8128249049186708,
+        "prediction": 0
+      },
+      "hist_gradient_boosting": {
+        "seed": 42,
+        "score": 0.00698828678647332,
+        "threshold": 0.22420250414132903,
+        "prediction": 0
+      },
+      "local_reference": {
+        "scope": "same_test_capture",
+        "support": 212543
+      },
+      "feature_evidence": [
+        {
+          "feature": "Bwd Packet Length Min",
+          "value": 19.817659378051758,
+          "reference_mean": -0.3654105790714633,
+          "reference_sd": 0.7375196038439281,
+          "z_score": 27.366147085351653
+        },
+        {
+          "feature": "Flow Bytes/s",
+          "value": 0.37931177020072937,
+          "reference_mean": -0.05311122832120831,
+          "reference_sd": 0.07291848014434714,
+          "z_score": 5.930225063192851
+        },
+        {
+          "feature": "ACK Flag Count",
+          "value": 1.5097371339797974,
+          "reference_mean": 0.43351124732609436,
+          "reference_sd": 1.0860075780006422,
+          "z_score": 0.9909929805785079
+        },
+        {
+          "feature": "Flow Packets/s",
+          "value": -0.1425902247428894,
+          "reference_mean": -0.2867668041561459,
+          "reference_sd": 0.179811478116791,
+          "z_score": 0.801820778758134
+        },
+        {
+          "feature": "PSH Flag Count",
+          "value": -0.6725998520851135,
+          "reference_mean": 0.13278812947817098,
+          "reference_sd": 1.0442601289297402,
+          "z_score": -0.771252257221316
+        }
+      ]
+    }
+  ],
+  "selection": "Use fixed thresholds; rank by margin (minimum absolute model margin for disagreement), ties by prepared row order. Count overlapping categories once per row.",
+  "feature_evidence_definition": "Up to five largest absolute z-scores in prepared feature space, using population SD and excluding zero-variance features. References include the case and are descriptive, not causal or model attributions."
+}

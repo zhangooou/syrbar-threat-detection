@@ -4,7 +4,7 @@ A Deep Learning in Cybersecurity course project exploring how neural detectors c
 
 ## Project status
 
-The initial Assignment 1 audit covers 2,830,743 flows across eight CIC-IDS2017 CSVs. The grouped split and preprocessing audit are available; the model benchmark is in progress.
+Assignment 1's offline benchmark has been run on CIC-IDS2017. See the assignment page for the grouped split, test results, and failure cases. The other detection tracks are planned.
 
 - [Assignment 1: Network intrusion detection](assignments/assignment-01/README.md) — data preparation, benchmark protocol, and reproduction commands.
 

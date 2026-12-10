@@ -49,4 +49,24 @@ No model-feature hashes overlap across the retained splits. The grouped allocati
 
 A [capture proxy screen](results/capture_proxy_audit.json) compares the retained features across benign training captures, so a changing attack mix does not drive the screen. `PSH Flag Count` had the largest fraction of variance explained by differences in capture means (2.12%). All others were below 1%. This is a limited mean-based check, not proof that the model cannot learn nonlinear capture proxies. No features or splits were changed in response to this screen.
 
-Prepared data, model checkpoints and per-row predictions stay local. No benchmark metrics are claimed until the run completes.
+## Benchmark results
+
+Fixed test: 368,428 flows. AP is average precision (the reported PR-AUC convention). Threshold-dependent metrics use the operating point locked on validation. `±` is sample standard deviation across the three MLP seeds; each classical baseline has one run.
+
+| Model | AP | Precision | Recall | Macro F1 | Weighted F1 | FPR |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Logistic Regression | 0.9633 | 0.9570 | 0.6292 | 0.8302 | 0.8513 | 1.530% |
+| Histogram Gradient Boosting | 0.9687 | 0.9863 | 0.6295 | 0.8375 | 0.8580 | 0.472% |
+| PyTorch MLP | 0.9163 ± 0.0697 | 0.9903 ± 0.0017 | 0.6753 ± 0.1420 | 0.8579 ± 0.0655 | 0.8759 ± 0.0558 | 0.348 ± 0.025% |
+
+| Model | Fit time (s) | Inference (ms / 1,000 flows) | Trainable MLP parameters |
+| --- | ---: | ---: | ---: |
+| Logistic Regression | 5.30 | 0.141 | — |
+| Histogram Gradient Boosting | 23.19 | 4.617 | — |
+| PyTorch MLP | 52.38 ± 22.84 | 1.061 ± 0.421 | 10,753 |
+
+**Interpretation.** Histogram Gradient Boosting had the highest test AP among the baselines and exceeded the MLP mean. The best individual MLP run had AP 0.9920; it is not the representative result because seed variability was large. At the fixed operating points the MLP mean recall was higher than either baseline, but thresholds caught very few validation attacks and no run detected a labeled attack in the predefined high-rate slice. The validation/test class mixes and capture conditions differ; high aggregate test AP is not evidence of dependable detection across scenarios. The validation FPR target did not guarantee the same test FPR.
+
+**Evidence:** [per-run metrics and confusion counts](results/metrics.csv) · [mean and sample SD](results/metrics.json) · [shift comparison](results/shift_metrics.csv) · [three error cases](results/error-analysis.md) · [model selection and timing metadata](results/training-summary.json) · [learning curves](results/learning_curves.png) ([CSV](results/learning_curves.csv)).
+
+Prepared data, model checkpoints and per-row prediction arrays are not tracked.

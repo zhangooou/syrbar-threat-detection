@@ -1,0 +1,387 @@
+{
+  "environment": {
+    "python": "3.13.14",
+    "system": "Windows",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "device": "cpu",
+    "threads": 4,
+    "numpy": "2.2.6",
+    "scikit_learn": "1.7.2",
+    "torch": "2.7.1+cpu"
+  },
+  "tuning": {
+    "logistic_regression": [
+      {
+        "seed": 42,
+        "config": {
+          "class_weight": "balanced",
+          "max_iter": 100,
+          "solver": "newton-cholesky",
+          "random_state": 42,
+          "C": 0.1
+        },
+        "fit_seconds": 5.2976921000517905,
+        "validation_ap": 0.0716392360301775,
+        "warnings": [],
+        "converged": true
+      },
+      {
+        "seed": 42,
+        "config": {
+          "class_weight": "balanced",
+          "max_iter": 100,
+          "solver": "newton-cholesky",
+          "random_state": 42,
+          "C": 1.0
+        },
+        "fit_seconds": 8.84876169997733,
+        "validation_ap": 0.07724393520790807,
+        "warnings": [
+          "The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.\nFurther options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.\nThe original Linear Algebra message was:\nAn ill-conditioned matrix detected: slice 0 has rcond = 3.0448642718283736e-08.",
+          "lbfgs failed to converge after 99 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=99).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html"
+        ],
+        "converged": false
+      },
+      {
+        "seed": 42,
+        "config": {
+          "class_weight": "balanced",
+          "max_iter": 100,
+          "solver": "newton-cholesky",
+          "random_state": 42,
+          "C": 10.0
+        },
+        "fit_seconds": 8.533095000020694,
+        "validation_ap": 0.07968897009811743,
+        "warnings": [
+          "The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.\nFurther options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.\nThe original Linear Algebra message was:\nAn ill-conditioned matrix detected: slice 0 has rcond = 1.3072025684124355e-09.",
+          "lbfgs failed to converge after 99 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=99).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html"
+        ],
+        "converged": false
+      }
+    ],
+    "hist_gradient_boosting": [
+      {
+        "seed": 42,
+        "config": {
+          "class_weight": "balanced",
+          "max_iter": 100,
+          "learning_rate": 0.1,
+          "early_stopping": false,
+          "random_state": 42,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 0.0
+        },
+        "fit_seconds": 22.745945299975574,
+        "validation_ap": 0.12303808582180886,
+        "warnings": [],
+        "converged": true
+      },
+      {
+        "seed": 42,
+        "config": {
+          "class_weight": "balanced",
+          "max_iter": 100,
+          "learning_rate": 0.1,
+          "early_stopping": false,
+          "random_state": 42,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "fit_seconds": 23.18616410001414,
+        "validation_ap": 0.14171635946551922,
+        "warnings": [],
+        "converged": true
+      },
+      {
+        "seed": 42,
+        "config": {
+          "class_weight": "balanced",
+          "max_iter": 100,
+          "learning_rate": 0.1,
+          "early_stopping": false,
+          "random_state": 42,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 0.0
+        },
+        "fit_seconds": 25.49588090000907,
+        "validation_ap": 0.13961323373787857,
+        "warnings": [],
+        "converged": true
+      },
+      {
+        "seed": 42,
+        "config": {
+          "class_weight": "balanced",
+          "max_iter": 100,
+          "learning_rate": 0.1,
+          "early_stopping": false,
+          "random_state": 42,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "fit_seconds": 25.329545499989763,
+        "validation_ap": 0.13244897856041327,
+        "warnings": [],
+        "converged": true
+      }
+    ],
+    "mlp": [
+      {
+        "seed": 7,
+        "config": {
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "batch_size": 4096,
+          "max_epochs": 20,
+          "patience": 4,
+          "min_delta": 0.0001
+        },
+        "fit_seconds": 48.58476499997778,
+        "validation_ap": 0.06955424396556535,
+        "best_epoch": 4,
+        "epochs_run": 8,
+        "positive_class_weight": 6.403775131284719
+      },
+      {
+        "seed": 7,
+        "config": {
+          "learning_rate": 0.001,
+          "weight_decay": 0.001,
+          "batch_size": 4096,
+          "max_epochs": 20,
+          "patience": 4,
+          "min_delta": 0.0001
+        },
+        "fit_seconds": 41.64627510000719,
+        "validation_ap": 0.06752005078021804,
+        "best_epoch": 4,
+        "epochs_run": 8,
+        "positive_class_weight": 6.403775131284719
+      },
+      {
+        "seed": 7,
+        "config": {
+          "learning_rate": 0.0003,
+          "weight_decay": 0.0001,
+          "batch_size": 4096,
+          "max_epochs": 20,
+          "patience": 4,
+          "min_delta": 0.0001
+        },
+        "fit_seconds": 37.30542360001709,
+        "validation_ap": 0.06454184467273878,
+        "best_epoch": 3,
+        "epochs_run": 7,
+        "positive_class_weight": 6.403775131284719
+      },
+      {
+        "seed": 7,
+        "config": {
+          "learning_rate": 0.0003,
+          "weight_decay": 0.001,
+          "batch_size": 4096,
+          "max_epochs": 20,
+          "patience": 4,
+          "min_delta": 0.0001
+        },
+        "fit_seconds": 38.81487470003776,
+        "validation_ap": 0.060917657226090646,
+        "best_epoch": 3,
+        "epochs_run": 7,
+        "positive_class_weight": 6.403775131284719
+      }
+    ]
+  },
+  "selected_runs": [
+    {
+      "model": "logistic_regression",
+      "seed": 42,
+      "config": {
+        "class_weight": "balanced",
+        "max_iter": 100,
+        "solver": "newton-cholesky",
+        "random_state": 42,
+        "C": 0.1
+      },
+      "fit_seconds": 5.2976921000517905,
+      "validation_ap": 0.0716392360301775,
+      "warnings": [],
+      "converged": true,
+      "threshold": 0.7235090136528016,
+      "validation_fpr_budget": 0.01,
+      "validation_normal_count": 358978,
+      "validation_attack_count": 9152,
+      "validation_false_positives": 3589,
+      "validation_fpr": 0.009997827164895898,
+      "validation_recall": 0.0,
+      "parameters": null,
+      "inference_ms_per_1000": 0.14080002438277006,
+      "inference_measurements_ms": [
+        0.14230003580451012,
+        0.132500019390136,
+        0.12889999197795987,
+        0.18640002235770226,
+        0.19049999536946416,
+        0.15379994874820113,
+        0.13930001296103,
+        0.1509999856352806,
+        0.13840000610798597,
+        0.1385000068694353
+      ]
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "seed": 42,
+      "config": {
+        "class_weight": "balanced",
+        "max_iter": 100,
+        "learning_rate": 0.1,
+        "early_stopping": false,
+        "random_state": 42,
+        "max_leaf_nodes": 15,
+        "l2_regularization": 1.0
+      },
+      "fit_seconds": 23.18616410001414,
+      "validation_ap": 0.14171635946551922,
+      "warnings": [],
+      "converged": true,
+      "threshold": 0.22420250414132903,
+      "validation_fpr_budget": 0.01,
+      "validation_normal_count": 358978,
+      "validation_attack_count": 9152,
+      "validation_false_positives": 3566,
+      "validation_fpr": 0.009933756386185226,
+      "validation_recall": 0.002403846153846154,
+      "parameters": null,
+      "inference_ms_per_1000": 4.616500023985282,
+      "inference_measurements_ms": [
+        4.473299952223897,
+        4.904900037217885,
+        4.53980005113408,
+        4.5785000547766685,
+        4.669300047680736,
+        4.6051000244915485,
+        4.638299986254424,
+        4.44769999012351,
+        5.18560002092272,
+        4.627900023479015
+      ]
+    },
+    {
+      "model": "mlp",
+      "seed": 42,
+      "config": {
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 4096,
+        "max_epochs": 20,
+        "patience": 4,
+        "min_delta": 0.0001
+      },
+      "fit_seconds": 43.85384169995086,
+      "validation_ap": 0.061289378630101615,
+      "best_epoch": 3,
+      "epochs_run": 7,
+      "positive_class_weight": 6.403775131284719,
+      "threshold": 0.8128249049186708,
+      "validation_fpr_budget": 0.01,
+      "validation_normal_count": 358978,
+      "validation_attack_count": 9152,
+      "validation_false_positives": 3589,
+      "validation_fpr": 0.009997827164895898,
+      "validation_recall": 0.004807692307692308,
+      "parameters": 10753,
+      "inference_ms_per_1000": 0.8589000208303332,
+      "inference_measurements_ms": [
+        0.8746000239625573,
+        0.8131999638862908,
+        0.8605000330135226,
+        0.8308999822475016,
+        0.8977999677881598,
+        0.9017999982461333,
+        0.846700044348836,
+        0.8573000086471438,
+        0.8283000206574798,
+        0.8624999900348485
+      ]
+    },
+    {
+      "model": "mlp",
+      "seed": 1024,
+      "config": {
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 4096,
+        "max_epochs": 20,
+        "patience": 4,
+        "min_delta": 0.0001
+      },
+      "fit_seconds": 78.26235640002415,
+      "validation_ap": 0.06822241694430675,
+      "best_epoch": 2,
+      "epochs_run": 6,
+      "positive_class_weight": 6.403775131284719,
+      "threshold": 0.6968451738357545,
+      "validation_fpr_budget": 0.01,
+      "validation_normal_count": 358978,
+      "validation_attack_count": 9152,
+      "validation_false_positives": 3589,
+      "validation_fpr": 0.009997827164895898,
+      "validation_recall": 0.002513111888111888,
+      "parameters": 10753,
+      "inference_ms_per_1000": 1.5454000094905496,
+      "inference_measurements_ms": [
+        1.6706000315025449,
+        1.4923999551683664,
+        1.5226000105030835,
+        2.0240999874658883,
+        1.6388000221922994,
+        1.651099999435246,
+        1.395000028423965,
+        1.3012000126764178,
+        1.4560000272467732,
+        1.5682000084780157
+      ]
+    },
+    {
+      "model": "mlp",
+      "seed": 2026,
+      "config": {
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 4096,
+        "max_epochs": 20,
+        "patience": 4,
+        "min_delta": 0.0001
+      },
+      "fit_seconds": 35.03004540002439,
+      "validation_ap": 0.05762258882545146,
+      "best_epoch": 1,
+      "epochs_run": 5,
+      "positive_class_weight": 6.403775131284719,
+      "threshold": 0.6514748930931092,
+      "validation_fpr_budget": 0.01,
+      "validation_normal_count": 358978,
+      "validation_attack_count": 9152,
+      "validation_false_positives": 3589,
+      "validation_fpr": 0.009997827164895898,
+      "validation_recall": 0.0,
+      "parameters": 10753,
+      "inference_ms_per_1000": 0.7794499979354441,
+      "inference_measurements_ms": [
+        0.8097000536508858,
+        0.7607000297866762,
+        0.770699989516288,
+        0.8376999758183956,
+        0.7882000063546002,
+        0.8119000121951103,
+        0.7557999924756587,
+        0.763899995945394,
+        0.7919999770820141,
+        0.7469999836757779
+      ]
+    }
+  ]
+}
