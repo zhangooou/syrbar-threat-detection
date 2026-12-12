@@ -13,3 +13,8 @@ __pycache__/
 !.env.example
 .DS_Store
 Thumbs.db
+
+# Offline captures, prepared matrices and trained models
+/data/cic-ids2017/raw/
+/artifacts/
+/.claude/
