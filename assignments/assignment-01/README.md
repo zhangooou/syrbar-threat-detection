@@ -111,4 +111,6 @@ Prepared data, model checkpoints and per-row prediction arrays are not tracked.
 
 ## Data and AI assistance
 
-The [input notes](../../data/cic-ids2017/README.md) cite the CIC-IDS2017 authors and identify the exact mirror revision. OpenAI Codex assisted with this revision by reviewing the code, adjusting the logistic grid, implementing the validation sweep and per-attack report, adding tests, and updating the notebook and explanations. Verification included a full offline rerun, comparison with the earlier benchmark, and an independent scikit-learn check of the five test runs and their ten slice evaluations. All five sets of test classification metrics matched the prior results. Training and inference timings were measured again.
+The [input notes](../../data/cic-ids2017/README.md) cite the CIC-IDS2017 authors and identify the exact mirror revision.
+
+OpenAI Codex helped with the benchmark code, tests and documentation. A full rerun confirmed the original test metrics for all five runs.
