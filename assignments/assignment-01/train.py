@@ -28,6 +28,7 @@ from torch.nn import functional as F
 SEEDS = (42, 1024, 2026)
 TUNING_SEED = 7
 FPR_BUDGET = 0.01
+REPORT_BUDGETS = (0.0, 0.001, 0.005, FPR_BUDGET, 0.02, 0.05, 0.10)
 
 
 @dataclass(frozen=True)
@@ -69,29 +70,38 @@ def canonical_scores(scores) -> np.ndarray:
     return np.minimum(scores, np.nextafter(1.0, 0.0))
 
 
-def operating_point(y, scores, budget: float = FPR_BUDGET) -> dict:
-    """Pick the smallest feasible threshold (max recall with an empirical FP cap)."""
+def threshold_sweep(y, scores, budgets=REPORT_BUDGETS):
+    """Sweep distinct benign-score boundaries on validation, keeping ties intact."""
+    y = np.asarray(y)
     scores = canonical_scores(scores)
-    normal = scores[y == 0]
-    attacks = scores[y == 1]
-    if len(normal) == 0 or len(attacks) == 0 or not 0 <= budget < 1:
-        raise ValueError("Validation must have both classes and a valid FPR budget")
-    allowed = math.floor(budget * len(normal))
-    boundary = len(normal) - allowed - 1
-    threshold = float(np.nextafter(np.partition(normal, boundary)[boundary], np.inf))
-    fp = int(np.count_nonzero(normal >= threshold))
-    tp = int(np.count_nonzero(attacks >= threshold))
-    if fp > allowed:
-        raise AssertionError("Validation FP budget exceeded")
-    return {
-        "threshold": threshold,
-        "validation_fpr_budget": budget,
-        "validation_normal_count": len(normal),
-        "validation_attack_count": len(attacks),
-        "validation_false_positives": fp,
-        "validation_fpr": fp / len(normal),
-        "validation_recall": tp / len(attacks),
-    }
+    if y.shape != scores.shape or set(np.unique(y)) != {0, 1}:
+        raise ValueError("Validation must have one binary label per score and both classes")
+    normal, counts = np.unique(scores[y == 0], return_counts=True)
+    attacks = np.sort(scores[y == 1])
+    n = int(counts.sum())
+    # At a fixed FP count the lowest threshold maximizes recall. With >=,
+    # each possible reduction in FP occurs just above a benign score.
+    thresholds = np.nextafter(normal, np.inf)
+    fps = n - counts.cumsum()
+    tps = len(attacks) - np.searchsorted(attacks, thresholds)
+    points = []
+    for budget in budgets:
+        if not 0 <= budget < 1:
+            raise ValueError("FPR budget must be in [0, 1)")
+        i = int(np.flatnonzero(fps <= math.floor(budget * n))[0])
+        fp, tp = int(fps[i]), int(tps[i])
+        points.append({
+            "threshold": float(thresholds[i]), "validation_fpr_budget": budget,
+            "validation_normal_count": n, "validation_attack_count": len(attacks),
+            "validation_false_positives": fp, "validation_true_positives": tp,
+            "validation_fpr": fp / n, "validation_recall": tp / len(attacks),
+            "validation_precision": tp / (tp + fp) if tp + fp else None,
+        })
+    return points
+
+
+def operating_point(y, scores, budget: float = FPR_BUDGET) -> dict:
+    return threshold_sweep(y, scores, (budget,))[0]
 
 
 def estimate_latency(predict, test_x: np.ndarray) -> tuple[float, list[float]]:
@@ -240,7 +250,8 @@ def run(prepared: Path, output: Path, threads: int) -> None:
 
     def finish(name, model, val_scores, run_info):
         seed = run_info["seed"]
-        op = operating_point(val_y, val_scores)
+        sweep = threshold_sweep(val_y, val_scores)
+        op = next(p for p in sweep if p["validation_fpr_budget"] == FPR_BUDGET)
         nn_model = isinstance(model, FlowMLP)
         if nn_model:
             predict = lambda data: neural_probabilities(model, data)
@@ -254,7 +265,7 @@ def run(prepared: Path, output: Path, threads: int) -> None:
         score_file = f"{name}_{seed}_test_scores.npy"
         np.save(output / score_file, canonical_scores(predict(test_x)), allow_pickle=False)
         summary = {"model": name, **run_info, **op, "score_file": score_file, "parameters": parameters,
-                   "test_order_sha256": test_digest,
+                   "test_order_sha256": test_digest, "validation_sweep": sweep,
                    "inference_ms_per_1000": latency, "inference_measurements_ms": measurements}
         used.append(summary)
         write_json(output / "runs.json", used)
@@ -263,7 +274,7 @@ def run(prepared: Path, output: Path, threads: int) -> None:
     with threadpool_limits(limits=threads):
         for name, kind, grid in (
             ("logistic_regression", LogisticRegression,
-             [{"C": c} for c in (0.1, 1.0, 10.0)]),
+             [{"C": c} for c in (0.001, 0.01, 0.1)]),
             ("hist_gradient_boosting", HistGradientBoostingClassifier,
              [{"max_leaf_nodes": n, "l2_regularization": a} for n in (15, 31) for a in (0.0, 1.0)]),
         ):
@@ -300,6 +311,15 @@ def run(prepared: Path, output: Path, threads: int) -> None:
                     best_ap, best_config = result["validation_ap"], config
         for seed in SEEDS:
             finish("mlp", *fit_neural(train_x, train_y, val_x, val_y, seed, best_config))
+
+    def compact(item):
+        return {k: v for k, v in item.items() if k not in {"history", "score_file"}}
+
+    write_json(output / "training-summary.json", {
+        "environment": json.loads((output / "environment.json").read_text(encoding="utf-8")),
+        "tuning": {k: [compact(trial) for trial in v] for k, v in tuning.items()},
+        "selected_runs": [compact(run) for run in used],
+    })
 
 
 def main() -> None:

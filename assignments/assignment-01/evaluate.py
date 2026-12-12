@@ -128,9 +128,11 @@ def _load_prepared(path):
     if not y.size:
         raise ValueError("prepared test set is empty")
     labels = _strings(labels, y.size, "label_test")
+    if not np.array_equal(labels != "BENIGN", y):
+        raise ValueError("label_test and y_test disagree")
     captures = _strings(captures, y.size, "capture_test")
-    if rows.shape != y.shape or rows.dtype.kind not in "iu" or np.any(rows < 0):
-        raise ValueError("row_test must have one nonnegative integer ID per test row")
+    if rows.shape != y.shape or rows.dtype.kind not in "iu" or np.any(rows < 1):
+        raise ValueError("row_test must have one positive integer ID per test row")
     # Sort only a temporary index to check uniqueness, never the input rows.
     order = np.lexsort((rows, captures))
     if np.any((captures[order[1:]] == captures[order[:-1]]) &
@@ -317,11 +319,19 @@ def evaluate(prepared, runs, output):
     """Validate input, evaluate each run and write the four Part D artifacts."""
     data = _load_prepared(Path(prepared))
     runs = _load_runs(Path(runs), data)
-    full, slices = [], []
+    full, slices, per_attack = [], [], []
+    attack_masks = {str(label): data.labels == label for label in np.unique(data.labels[data.y == 1])}
     masks = (("high_rate", data.shift), ("complement", ~data.shift))
     for metadata, scores in runs:
         threshold = metadata["threshold"]
         full.append({**metadata, **compute_metrics(data.y, scores, threshold)})
+        alerts = scores.astype(np.float64, copy=False) >= threshold
+        for label, mask in attack_masks.items():
+            support = int(mask.sum())
+            hits = int(np.count_nonzero(alerts & mask))
+            per_attack.append({"model": metadata["model"], "seed": metadata["seed"],
+                               "attack": label, "support": support, "tp": hits,
+                               "fn": support - hits, "recall": hits / support})
         for name, mask in masks:
             slices.append({**metadata, "slice": name, **compute_metrics(data.y[mask], scores[mask], threshold)})
     metrics = {
@@ -334,7 +344,7 @@ def evaluate(prepared, runs, output):
                                "and negative support respectively. With no predicted positives, precision "
                                "is zero if positives exist and otherwise null. Weighted F1 requires a "
                                "nonempty slice. SD is sample SD over available values (null for fewer than two).",
-        "runs": full, "models": _aggregate(full),
+        "runs": full, "models": _aggregate(full), "per_attack": per_attack,
     }
     errors = _error_examples(data, runs)
     output = Path(output)

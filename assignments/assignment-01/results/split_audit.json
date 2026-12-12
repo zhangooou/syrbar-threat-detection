@@ -45,6 +45,7 @@
           "benign_0": 529918,
           "attack_1": 0
         },
+        "attack_prevalence": 0.0,
         "rows_with_any_nonfinite": 437,
         "rows_with_nan": 64,
         "rows_with_positive_infinity": 437,
@@ -60,6 +61,7 @@
           "benign_0": 459074,
           "attack_1": 0
         },
+        "attack_prevalence": 0.0,
         "rows_with_any_nonfinite": 267,
         "rows_with_nan": 50,
         "rows_with_positive_infinity": 267,
@@ -98,6 +100,7 @@
           "benign_0": 440031,
           "attack_1": 252672
         },
+        "attack_prevalence": 0.36476238734349353,
         "rows_with_any_nonfinite": 1297,
         "rows_with_nan": 1008,
         "rows_with_positive_infinity": 1297,
@@ -118,6 +121,7 @@
           "benign_0": 373222,
           "attack_1": 193632
         },
+        "attack_prevalence": 0.34159060357693516,
         "rows_with_any_nonfinite": 190,
         "rows_with_nan": 33,
         "rows_with_positive_infinity": 190,
@@ -154,6 +158,7 @@
           "benign_0": 168186,
           "attack_1": 2180
         },
+        "attack_prevalence": 0.01279598041862813,
         "rows_with_any_nonfinite": 135,
         "rows_with_nan": 20,
         "rows_with_positive_infinity": 135,
@@ -172,6 +177,7 @@
           "benign_0": 139704,
           "attack_1": 2143
         },
+        "attack_prevalence": 0.015107827447883988,
         "rows_with_any_nonfinite": 72,
         "rows_with_nan": 14,
         "rows_with_positive_infinity": 72,
@@ -206,6 +212,7 @@
           "benign_0": 288566,
           "attack_1": 36
         },
+        "attack_prevalence": 0.00012473926029618645,
         "rows_with_any_nonfinite": 207,
         "rows_with_nan": 18,
         "rows_with_positive_infinity": 207,
@@ -222,6 +229,7 @@
           "benign_0": 189451,
           "attack_1": 36
         },
+        "attack_prevalence": 0.00018998664816055982,
         "rows_with_any_nonfinite": 31,
         "rows_with_nan": 6,
         "rows_with_positive_infinity": 31,
@@ -256,6 +264,7 @@
           "benign_0": 127537,
           "attack_1": 158930
         },
+        "attack_prevalence": 0.5547933967961406,
         "rows_with_any_nonfinite": 371,
         "rows_with_nan": 15,
         "rows_with_positive_infinity": 371,
@@ -272,6 +281,7 @@
           "benign_0": 104332,
           "attack_1": 1851
         },
+        "attack_prevalence": 0.01743216899126979,
         "rows_with_any_nonfinite": 25,
         "rows_with_nan": 4,
         "rows_with_positive_infinity": 25,
@@ -307,6 +317,7 @@
           "benign_0": 432074,
           "attack_1": 13835
         },
+        "attack_prevalence": 0.031026509893274188,
         "rows_with_any_nonfinite": 264,
         "rows_with_nan": 201,
         "rows_with_positive_infinity": 264,
@@ -324,6 +335,7 @@
           "benign_0": 358978,
           "attack_1": 9152
         },
+        "attack_prevalence": 0.024860782875614593,
         "rows_with_any_nonfinite": 132,
         "rows_with_nan": 112,
         "rows_with_positive_infinity": 132,
@@ -358,6 +370,7 @@
           "benign_0": 189067,
           "attack_1": 1966
         },
+        "attack_prevalence": 0.010291415619290908,
         "rows_with_any_nonfinite": 122,
         "rows_with_nan": 28,
         "rows_with_positive_infinity": 122,
@@ -374,6 +387,7 @@
           "benign_0": 154482,
           "attack_1": 1403
         },
+        "attack_prevalence": 0.009000224524489207,
         "rows_with_any_nonfinite": 52,
         "rows_with_nan": 17,
         "rows_with_positive_infinity": 52,
@@ -408,6 +422,7 @@
           "benign_0": 97718,
           "attack_1": 128027
         },
+        "attack_prevalence": 0.5671310549513832,
         "rows_with_any_nonfinite": 34,
         "rows_with_nan": 4,
         "rows_with_positive_infinity": 34,
@@ -424,6 +439,7 @@
           "benign_0": 84530,
           "attack_1": 128013
         },
+        "attack_prevalence": 0.6022922420404342,
         "rows_with_any_nonfinite": 10,
         "rows_with_nan": 1,
         "rows_with_positive_infinity": 10,
@@ -454,6 +470,7 @@
           "benign_0": 1554238,
           "attack_1": 413818
         },
+        "attack_prevalence": 0.21026739076530343,
         "fraction_of_assigned_dataset": 0.6952436162519876,
         "rows_with_any_nonfinite": 2447,
         "rows_with_nan": 1125,
@@ -480,6 +497,7 @@
           "benign_0": 1265783,
           "attack_1": 197662
         },
+        "attack_prevalence": 0.1350662307090461,
         "fraction_of_retained_dataset": 0.6652013656345014,
         "rows_with_any_nonfinite": 585,
         "rows_with_nan": 107,
@@ -501,6 +519,7 @@
           "benign_0": 432074,
           "attack_1": 13835
         },
+        "attack_prevalence": 0.031026509893274188,
         "fraction_of_assigned_dataset": 0.157523660749139,
         "rows_with_any_nonfinite": 264,
         "rows_with_nan": 201,
@@ -519,6 +538,7 @@
           "benign_0": 358978,
           "attack_1": 9152
         },
+        "attack_prevalence": 0.024860782875614593,
         "fraction_of_retained_dataset": 0.16733159000237727,
         "rows_with_any_nonfinite": 132,
         "rows_with_nan": 112,
@@ -540,6 +560,7 @@
           "benign_0": 286785,
           "attack_1": 129993
         },
+        "attack_prevalence": 0.31189986035731254,
         "fraction_of_assigned_dataset": 0.14723272299887344,
         "rows_with_any_nonfinite": 156,
         "rows_with_nan": 32,
@@ -558,6 +579,7 @@
           "benign_0": 239012,
           "attack_1": 129416
         },
+        "attack_prevalence": 0.3512653761386214,
         "fraction_of_retained_dataset": 0.16746704436312132,
         "rows_with_any_nonfinite": 62,
         "rows_with_nan": 18,
@@ -1760,6 +1782,18 @@
         "train": 0,
         "val": 0,
         "test": 0
+      },
+      "duplicate_hash_groups": 0,
+      "rows_in_duplicate_hash_groups": 0,
+      "original_label_conflicts": {
+        "hash_groups": 0,
+        "rows": 0,
+        "hash_groups_spanning_splits": 0
+      },
+      "binary_label_conflicts": {
+        "hash_groups": 0,
+        "rows": 0,
+        "hash_groups_spanning_splits": 0
       }
     }
   },
@@ -1783,7 +1817,8 @@
       "binary_class_counts": {
         "benign_0": 16104,
         "attack_1": 236
-      }
+      },
+      "attack_prevalence": 0.014443084455324358
     },
     "complementary_test": {
       "rows": 352088,
@@ -1795,7 +1830,8 @@
       "binary_class_counts": {
         "benign_0": 222908,
         "attack_1": 129180
-      }
+      },
+      "attack_prevalence": 0.36689691213560244
     }
   }
 }

@@ -14,6 +14,23 @@ SPEC.loader.exec_module(train)
 
 
 class TrainingTests(unittest.TestCase):
+    def test_sweep_maximizes_recall_under_each_cap(self):
+        y = np.array([0, 1, 0, 0, 1, 0, 1, 1])
+        scores = np.array([0, 0, .2, .2, .2, .8, .5, 1])
+        for point in train.threshold_sweep(y, scores, [0, .25, .5, .75]):
+            budget = point["validation_fpr_budget"]
+            candidates = np.r_[scores, 1.0]
+            feasible = [t for t in candidates if np.mean(scores[y == 0] >= t) <= budget]
+            expected = max(np.mean(scores[y == 1] >= t) for t in feasible)
+            self.assertEqual(point["validation_recall"], expected)
+            self.assertLessEqual(point["validation_fpr"], budget)
+            self.assertEqual(point["validation_true_positives"], int(expected * 4))
+
+    def test_sweep_rejects_unaligned_or_nonbinary_labels(self):
+        for labels in ([0, 1], [0, 1, 2]):
+            with self.assertRaises(ValueError):
+                train.threshold_sweep(labels, [.1, .5, .7])
+
     def test_threshold_uses_a_strict_boundary_for_tied_normal_scores(self):
         y = np.r_[np.zeros(100, dtype=np.uint8), np.ones(2, dtype=np.uint8)]
         p = np.r_[np.repeat(0.1, 97), [0.2, 0.8, 0.8, 0.8, 0.9]]

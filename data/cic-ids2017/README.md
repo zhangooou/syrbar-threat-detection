@@ -21,9 +21,13 @@ See [audit.json](audit.json) for the per-capture breakdown, class counts, and SH
 Put the eight offline flow CSVs in `data/cic-ids2017/raw/`. From the repository root, run (Python 3.10+, standard library only):
 
 ```powershell
-python -I scripts/audit_cic_ids2017.py data/cic-ids2017/raw --output data/cic-ids2017/audit.json
+python -I scripts/audit_cic_ids2017.py data/cic-ids2017/raw --output audit-recheck.json
 ```
 
 The audit reports the schema, class counts by CSV, missing and infinite feature values, and globally constant features among finite values. Full-row duplicates count extra occurrences after the first across all files. Cross-capture matches count rows whose exact stripped feature values occur in a different, earlier CSV (alphabetical processing order), after removing the label and recognized identifiers. These matches are leakage candidates, not proof of the same session. The audit does not modify, clean, split, or rebalance the original files. It preserves column order and duplicate header names in the schema, so use column positions to distinguish repeated names.
 
-Before selecting a split, confirm which CSV release the instructor expects and inspect which attack types occur in each capture. Keep original multiclass labels for the split audit and error analysis, even if the first models use a binary label. Capture names can serve as grouping metadata but must not be fed to the models. If the release does not include timestamps or session IDs, do not treat file row order as verified session metadata. Reassess constant and near-constant features using training data only once the split is defined.
+## Assignment 1 release and grouping
+
+Use the eight CSV files with their original filenames from the pinned revision above. The preparation script verifies their sizes, SHA-256 hashes, column order and label counts against the committed audit before fitting any model. If you want an independent audit, write to a separate path first so the original checksums remain available for comparison.
+
+The [assignment report](../../assignments/assignment-01/README.md) uses capture files as groups. Session IDs and timestamps are unavailable in this release. [The split audit](../../assignments/assignment-01/results/split_audit.json) records train-only pruning, imputation and scaling, plus every column decision and class count before and after deduplication.

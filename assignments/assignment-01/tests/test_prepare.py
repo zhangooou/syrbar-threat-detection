@@ -71,6 +71,13 @@ class PrepareTest(unittest.TestCase):
                                           "totals": {"rows": sum(all_counts.values())}, "class_counts": all_counts}),
                               encoding="utf-8")
 
+    def test_capture_cannot_be_reused_in_test(self):
+        self.write_fixture()
+        overlap = prepare.SPLIT_FILES["test"] + prepare.SPLIT_FILES["val"]
+        with patch.dict(prepare.SPLIT_FILES, test=overlap):
+            with self.assertRaisesRegex(ValueError, "exactly once"):
+                prepare.prepare(self.raw, self.audit, self.output)
+
     def test_pipeline_keeps_priority_and_train_only_parameters(self):
         self.write_fixture()
         # Force duplicate groups and preprocessing batches to span chunk boundaries.

@@ -40,6 +40,7 @@ def main():
                          "axes.spines.top": False, "axes.spines.right": False})
     fig, axes = plt.subplots(len(mlp), 2, squeeze=False, sharex=True,
                              figsize=(9, 2.05 * len(mlp) + 1.2), layout="constrained")
+    peak_ap = max(row["validation_ap"] for entry in mlp for row in entry["history"])
     for i, (entry, (loss, ap)) in enumerate(zip(mlp, axes)):
         history = entry["history"]
         epoch = [row["epoch"] for row in history]
@@ -56,7 +57,7 @@ def main():
         ap.plot(epoch, [r["validation_ap"] for r in history], color=BLUE, lw=2)
         ap.scatter([best], [entry["validation_ap"]], c=BLUE, s=64, edgecolors="white", linewidths=1.5, zorder=4)
         ap.set_title(f"Seed {entry['seed']} · best epoch {best}", loc="left", fontsize=10)
-        ap.set_ylim(bottom=0, top=1)
+        ap.set_ylim(bottom=0, top=min(1.05, max(0.01, 1.15 * peak_ap)))
         loss.set_title(f"Seed {entry['seed']}", loc="left", fontsize=10)
         loss.set_ylabel("Weighted BCE")
         ap.set_ylabel("Validation AP")
