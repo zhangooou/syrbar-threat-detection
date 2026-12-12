@@ -97,6 +97,9 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(set(files), {"metrics.json", "metrics.csv", "shift_metrics.csv", "errors.json"})
         metrics = json.loads(files["metrics.json"])
         self.assertEqual(metrics["models"]["mlp"]["seeds"], [42, 1024, 2026])
+        by_attack = [r for r in metrics["per_attack"] if r["model"] == "mlp" and r["seed"] == 42]
+        self.assertEqual([(r["attack"], r["support"], r["recall"]) for r in by_attack],
+                         [("A", 2, 0.5), ("B", 1, 1.0)])
         self.assertEqual(metrics["models"]["mlp"]["mean"]["fit_seconds"], 3.0)
         self.assertEqual(metrics["models"]["mlp"]["sd"]["fit_seconds"], statistics.stdev([1, 3, 5]))
         self.assertIsNone(metrics["models"]["logistic_regression"]["sd"]["pr_auc"])
@@ -136,6 +139,17 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(errors["observed_case_counts"],
                          {"false_positive": 3, "false_negative": 0, "mlp_tree_disagreement": 0})
         self.assertEqual([case["test_index"] for case in errors["cases"]], [0, 2, 4])
+
+    def test_rejects_inconsistent_label_and_zero_row_id(self):
+        self.arrays["row_test"][0] = 0
+        self.save_prepared()
+        with self.assertRaisesRegex(ValueError, "row_test"):
+            part_d.evaluate(self.prepared, self.runs, self.output)
+        self.arrays["row_test"][0] = 5
+        self.arrays["label_test"][0] = "A"
+        self.save_prepared()
+        with self.assertRaisesRegex(ValueError, "label_test"):
+            part_d.evaluate(self.prepared, self.runs, self.output)
 
     def test_rejects_shape_and_invalid_probabilities(self):
         path = self.runs / self.manifest[0]["score_file"]

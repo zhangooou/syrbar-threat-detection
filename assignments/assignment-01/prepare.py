@@ -68,7 +68,10 @@ def display_label(text: str) -> str:
 
 def verify_inputs(raw: Path, manifest: dict):
     captures = {entry["file"]: entry for entry in manifest["captures"]}
-    expected = {name for names in SPLIT_FILES.values() for name in names}
+    assigned = [name for names in SPLIT_FILES.values() for name in names]
+    expected = set(assigned)
+    if len(assigned) != len(expected):
+        raise ValueError("Each capture must be assigned exactly once")
     actual = {p.name for p in raw.iterdir() if p.is_file() and p.suffix.lower() == ".csv"}
     if actual != expected:
         raise ValueError(f"Unexpected CSV inventory: missing={sorted(expected - actual)}, extra={sorted(actual - expected)}")
