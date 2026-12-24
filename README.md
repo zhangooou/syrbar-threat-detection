@@ -4,7 +4,7 @@ A Deep Learning in Cybersecurity course project exploring how neural detectors c
 
 ## Project status
 
-[Assignment 1](assignments/assignment-01/README.md) compares Logistic Regression, Histogram Gradient Boosting and a residual MLP on CIC-IDS2017. The [executed notebook](assignments/assignment-01/review.ipynb) shows the split audit, validation choices, test confusion matrices and recall by attack type. The remaining detection tracks are planned.
+[Assignment 1](assignments/assignment-01/README.md) compares Logistic Regression, Histogram Gradient Boosting and a residual MLP on CIC-IDS2017. The [executed notebook](assignments/assignment-01/review.ipynb) shows the split audit, validation choices, test confusion matrices and recall by attack type. [Assignment 2](assignments/assignment-02/README.md) compares URL and HDFS classifiers and includes an offline scoring CLI.
 
 - [Experiment plan](docs/experiment-plan.md) — baseline comparison, held-out attack types, and how false alarms will be measured.
 - [Dataset inventory](data/README.md) — datasets for each track and checks to run before using them.
