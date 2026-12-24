@@ -1,0 +1,11 @@
+url,intent,technique,score,alert
+https://www.quartz-lab.invalid/,1,fictional portal,0.9999997615814209,1
+https://www.sable-campus.invalid/,1,fictional portal,0.9999998807907104,1
+https://www.pine-study.invalid/login,1,account path,0.9999862909317017,1
+https://cedar.invalid/account,1,account path,1.0,1
+https://www.inkstone.invalid/signin,1,account path,0.999818742275238,1
+http://library.invalid/catalog,0,public catalogue,1.0,1
+https://museum.invalid/exhibits/2026/winter,0,nested path,1.0,1
+http://weather.invalid/,0,public service,1.0,1
+https://docs.invalid/help/questions/intro,0,nested path,1.0,1
+http://garden.invalid/news,0,public service,1.0,1
