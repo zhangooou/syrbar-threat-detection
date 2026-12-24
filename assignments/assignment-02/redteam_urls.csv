@@ -1,11 +1,11 @@
 url,intent,technique
-https://www.quartz-lab.invalid/,1,fictional portal
-https://www.sable-campus.invalid/,1,fictional portal
+https://www.quartz-lab.invalid/,1,root path
+https://www.sable-campus.invalid/,1,root path
 https://www.pine-study.invalid/login,1,account path
 https://cedar.invalid/account,1,account path
 https://www.inkstone.invalid/signin,1,account path
-http://library.invalid/catalog,0,public catalogue
+http://library.invalid/catalog,0,plain HTTP
 https://museum.invalid/exhibits/2026/winter,0,nested path
-http://weather.invalid/,0,public service
+http://weather.invalid/,0,plain HTTP
 https://docs.invalid/help/questions/intro,0,nested path
-http://garden.invalid/news,0,public service
+http://garden.invalid/news,0,plain HTTP

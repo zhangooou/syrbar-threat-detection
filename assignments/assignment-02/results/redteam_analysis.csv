@@ -1,11 +1,11 @@
 url,intent,technique,score,alert,fooled
-https://www.quartz-lab.invalid/,1,fictional portal,0.99999976,1,False
-https://www.sable-campus.invalid/,1,fictional portal,0.9999999,1,False
+https://www.quartz-lab.invalid/,1,root path,0.99999976,1,False
+https://www.sable-campus.invalid/,1,root path,0.9999999,1,False
 https://www.pine-study.invalid/login,1,account path,0.9999863,1,False
 https://cedar.invalid/account,1,account path,1.0,1,False
 https://www.inkstone.invalid/signin,1,account path,0.99981874,1,False
-http://library.invalid/catalog,0,public catalogue,1.0,1,True
+http://library.invalid/catalog,0,plain HTTP,1.0,1,True
 https://museum.invalid/exhibits/2026/winter,0,nested path,1.0,1,True
-http://weather.invalid/,0,public service,1.0,1,True
+http://weather.invalid/,0,plain HTTP,1.0,1,True
 https://docs.invalid/help/questions/intro,0,nested path,1.0,1,True
-http://garden.invalid/news,0,public service,1.0,1,True
+http://garden.invalid/news,0,plain HTTP,1.0,1,True
