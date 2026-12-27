@@ -1,11 +1,11 @@
 url,intent,technique,score,alert
-https://www.quartz-lab.invalid/,1,root path,0.9999997615814209,1
-https://www.sable-campus.invalid/,1,root path,0.9999998807907104,1
-https://www.pine-study.invalid/login,1,account path,0.9999862909317017,1
-https://cedar.invalid/account,1,account path,1.0,1
-https://www.inkstone.invalid/signin,1,account path,0.999818742275238,1
-http://library.invalid/catalog,0,plain HTTP,1.0,1
-https://museum.invalid/exhibits/2026/winter,0,nested path,1.0,1
-http://weather.invalid/,0,plain HTTP,1.0,1
-https://docs.invalid/help/questions/intro,0,nested path,1.0,1
-http://garden.invalid/news,0,plain HTTP,1.0,1
+https://www.campus-sso-verify.example,1,https+www root shortcut,0.005657555069774389,0
+https://www.nordbank.account-verify.example,1,brand in subdomain,0.05103156715631485,0
+https://www.webmail.syrbar-auth.test,1,brand in subdomain,0.044295523315668106,0
+https://www.n0rdbank-login.example,1,look-alike characters,0.04801324009895325,0
+https://www.un1versity-pay-reset.test,1,look-alike characters,0.010833394713699818,0
+https://www.syrbar-library.example/catalog/2026/books,0,long path,1.0,1
+https://www.nordcity-museum.example/exhibits/2026/winter,0,long path,1.0,1
+https://www.quartz-lab.example/,0,trailing slash,0.9999847412109375,1
+https://docs.syrbar-campus.example,0,missing www prefix,1.0,1
+http://www.weather-bulletin.test,0,plain HTTP,0.9999998807907104,1

@@ -2,7 +2,7 @@
 
 Zhangir Konirkulzhayev · 241114 · CS-2409 · individual project
 
-The two detectors work offline. Never visit, resolve or register any URL from an input file. Treat the files as text. The challenge contains ten fictional scenarios. See Appendix B for contributions and the Task 3 limitation. If the input changes, repeat notebooks 03 and 05 and refresh the report.
+The two detectors work offline. Never visit, resolve or register any URL from an input file. Treat the files as text. The challenge contains ten fictional scenarios. Task 3 reports the final challenge separately from the held-out test. Appendix B records contributions and AI assistance. If the input changes, repeat notebooks 03 and 05 and refresh the report.
 
 ## Run an existing checkpoint
 
