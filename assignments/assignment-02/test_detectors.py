@@ -3,9 +3,12 @@ import csv
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
+import joblib
+import numpy as np
 import torch
-from detectors import encode, load, score
+from detectors import encode, load, score, MODELS
 from predict import parse, predict
 
 
@@ -52,3 +55,47 @@ class InputTests(unittest.TestCase):
         sample = torch.tensor([[2,3]])
         padded = torch.tensor([[2,3,0,0]])
         torch.testing.assert_close(net(sample), net(padded))
+
+    def test_malformed_csv_does_not_replace_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src, dst = [Path(tmp)/name for name in ('in.csv', 'out.csv')]
+            dst.write_text('preserve me')
+            for text in ['url,url\na,b\n', 'events,score\nE1,0\n',
+                         'url,alert\na,1\n', 'events,id\nE1\n', 'url\na,b\n',
+                         'id\n1\n', 'events\nE1\ninvalid\n']:
+                with self.subTest(text=text), self.assertRaises(ValueError):
+                    src.write_text(text)
+                    predict(src, dst)
+                self.assertEqual(dst.read_text(), 'preserve me')
+
+    def test_batch_boundary_and_threshold_equality(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src, dst = [Path(tmp)/name for name in ('in.csv', 'out.csv')]
+            with src.open('w', encoding='utf-8-sig', newline='') as f:
+                writer = csv.writer(f)
+                writer.writerow(['id', 'events', 'notes'])
+                for i in range(257):
+                    writer.writerow([f'{i:04}', '[E1,E2]', 'a,b'])
+            state = dict(vocab={'E1': 2, 'E2': 3}, length=2, threshold=0.5)
+            with patch('predict.load', return_value=(None, state)), \
+                    patch('predict.score', side_effect=[np.zeros(256), np.array([0.5])]):
+                predict(src, dst)
+            with dst.open(newline='') as f:
+                rows = list(csv.DictReader(f))
+            self.assertEqual(len(rows), 257)
+            self.assertEqual([r['id'] for r in rows], [f'{i:04}' for i in range(257)])
+            self.assertEqual([r['alert'] for r in rows], ['0'] * 256 + ['1'])
+            self.assertEqual(rows[-1]['notes'], 'a,b')
+
+    def test_baseline_artifacts(self):
+        url_vec, url_lr = joblib.load(MODELS / 'url.joblib')
+        url_cut = float(np.load(MODELS / 'url_lr_threshold.npy'))
+        count_vec, count_lr, count_cut = joblib.load(MODELS / 'counts.joblib')
+        for vec, model, cut, sample in [
+            (url_vec, url_lr, url_cut, 'https://library.invalid/'),
+            (count_vec, count_lr, count_cut, 'E5 E22 E9')
+        ]:
+            self.assertTrue(0 <= cut <= 1)
+            self.assertEqual(model.classes_.tolist(), [0, 1])
+            probability = model.predict_proba(vec.transform([sample]))[0, 1]
+            self.assertTrue(0 <= probability <= 1)
